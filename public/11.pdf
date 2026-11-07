@@ -1,0 +1,64 @@
+SUMMARY
+Project 1 - Expense Tracker : https://expense-app-gray-tau.vercel.app/
+Expense Tracker | MERN Stack
+Developed a full-stack expense management application for tracking income and expenses.
+Built RESTful APIs using Node.js and Express.js for transaction CRUD operations.
+Implemented JWT-based authentication and protected routes using authentication middleware.
+Integrated MongoDB for storing user and transaction data and implemented secure password
+handling.
+Developed features for categorizing transactions and displaying spending summaries.
+Project 2 - Todo Application : https://task-app-eight-gray.vercel.app/
+Todo Application | MERN Stack
+Developed a full-stack task management application using MongoDB, Express.js, React.js, and
+Node.js.
+Implemented CRUD functionality for creating, updating, completing, and deleting tasks.
+Integrated RESTful APIs between the React frontend and Node.js backend.
+Implemented user authentication and authorization to provide personalized task management.
+Designed a responsive interface for managing tasks efficiently.
+Project 3 - Stock Trade Ingestion : https://trade-ingestion-frontend.vercel.app/
+Trade ingestion | PERN Stack, Socket IO, Axios
+Developed a backend application using Node.js and Express.js to retrieve, process, and store trade
+data from an external API.
+Designed REST API endpoints to initiate and manage trade ingestion jobs.
+Integrated PostgreSQL to store trade records and job execution details.
+Implemented real-time status updates using Socket.IO.
+Tested API workflows, database operations, and data ingestion functionality.
+B.Sc. Information Technology graduate with hands-on experience developing full-stack web applications
+using JavaScript, React.js, Node.js, Express.js, and databases such as MongoDB and PostgreSQL.
+Experienced in building RESTful APIs, implementing authentication, integrating frontend and backend
+systems, and developing responsive user interfaces. Possesses a strong understanding of how
+technology impacts business processes, with hands-on experience using modern development tools and
+emerging technologies. A strong communicator and adaptable team player, driven to learn, collaborate,
+and deliver impactful solutions.
+TECHNICAL SKILLS
+PROJECTS
+linkedin.com/in/bhavya-sailor github.com/BhavyaSailor
+BHAVYA SAILOR
+Full Stack Web Developer | React Developer
+Programming Languages: JavaScript, Java, Kotlin, Typescript (Basic)
+Frontend: React.js, HTML5, CSS3, Tailwind CSS, Responsive Web Design
+Backend: Node.js, Express.js, RESTful APIs, API Integration
+Databases: PostgreSQL, MySQL, SQL, MongoDB
+Core Concepts: OOP, DBMS, Authentication & Authorization, MVC Architecture, API Integration,
+Asynchronous Programming, Debugging & Testing
+Tools: Git, GitHub, VS Code, Postman, Vercel, Render
+
+Soft Skills: Communication, Adaptability, Teamwork, Problem-Solving, Time Management
+Languages: English, Hindi, Marathi, Gujarati
+Hobbies: SpeedCubing
+ADDITIONAL INFORMATION
+Project 4 - Hangman Game: https://github.com/BhavyaSailor/hangman_android_game
+Hangman – Interactive Word Puzzle Game | Kotlin, Android Studio, XML
+Developed an interactive Hangman word puzzle game as an individual academic capstone project
+using Kotlin and Android Studio.
+Designed the Android user interface and implemented the complete game logic.
+Implemented word selection, letter validation, attempt tracking, game progress, and win/loss
+conditions.
+Handled user interactions and dynamically updated the game state based on player input.
+Tested and debugged the application to ensure reliable and smooth gameplay.
+Project 5 - Movie Discovery App : https://movie-app-prac.vercel.app/
+Movie App | React, Appwrite, neonDB
+Developed a movie discovery application using React.js to display movie information through an
+external API.
+Built interactive UI components to present movie data and improve the browsing experience.
+Integrated API responses into the frontend and handled dynamic content rendering.
