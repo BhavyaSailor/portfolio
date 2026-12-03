@@ -5,8 +5,9 @@ export default function About() {
         <div>
           <h2 id="about-title" data-reveal>About</h2>
           <p className="about-text" data-reveal style={{ '--d': 80 }}>
-            I'm a B.Sc. Information Technology graduate who builds full-stack web applications with
-            JavaScript, React, Node.js and Express, backed by MongoDB or PostgreSQL.
+            I'm a full stack developer in Mumbai and a B.Sc. Information Technology graduate (KES Shroff
+            College). I build full-stack web applications with JavaScript, React, Node.js and Express,
+            backed by MongoDB or PostgreSQL.
           </p>
           <p className="about-text" data-reveal style={{ '--d': 160 }}>
             I like understanding how technology fits into business processes, and I work best in a team

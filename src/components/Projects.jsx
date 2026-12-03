@@ -6,7 +6,7 @@ export default function Projects() {
       <div className="wrap">
         <h2 id="projects-title" data-reveal>Projects</h2>
         <p className="section-lede" data-reveal style={{ '--d': 80 }}>
-          Full-stack apps with login, databases and live updates, plus a React front end and an Android game.
+          Full-stack MERN and PERN apps with login, databases and live updates, plus a React front end and an Android game.
         </p>
 
         <ul className="project-list">

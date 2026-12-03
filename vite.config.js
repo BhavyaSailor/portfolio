@@ -1,5 +1,6 @@
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
+import seoPlugin from './scripts/seo-plugin.js';
 
 // Runs api/chat.js inside `npm run dev`, so the chat works locally without
 // the Vercel CLI. Reads GEMINI_API_KEY from .env (server-side only).
@@ -28,4 +29,4 @@ function localApi(mode) {
   };
 }
 
-export default defineConfig(({ mode }) => ({ plugins: [react(), localApi(mode)] }));
+export default defineConfig(({ mode }) => ({ plugins: [react(), localApi(mode), seoPlugin()] }));

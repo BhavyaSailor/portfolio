@@ -16,6 +16,9 @@ export const profile = {
   linkedin: 'https://linkedin.com/in/bhavya-sailor',
   github: 'https://github.com/BhavyaSailor',
   resume: '/bhavya_CV.docx', // swap the file in /public to update
+
+  // Live URL of this site. Used for the canonical link, sitemap and structured data.
+  siteUrl: 'https://bhavyasailor.vercel.app',
 };
 
 export const emailHref = `mailto:${profile.email}`;

@@ -72,7 +72,7 @@ export default function Hero() {
               {profile.openTo}
             </p>
             <h1 id="hero-title" className="rise" style={d(90)}>{profile.name}</h1>
-            <p className="role rise" style={d(180)}>{profile.role}</p>
+            <p className="role rise" style={d(180)}>{profile.role} in Mumbai</p>
             <p className="lede rise" style={d(270)}>
               I build web apps from database to interface: React on the front, Node.js and Express behind
               it, MongoDB or PostgreSQL underneath. Sign-in, REST APIs and live updates included.

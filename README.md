@@ -51,6 +51,12 @@ Settings live in `src/cube/config.js`:
 
 How it works: `src/cube/engine.js` holds the cube logic (no DOM), `src/cube/CubeView.js` builds the CSS 3D cube and animates face turns, and `CubeSolver.jsx` runs the scramble, the timer and the Scramble button. The solve replays the scramble backwards, with the total time split unevenly across the moves.
 
+## SEO
+- `scripts/seo-plugin.js` runs at build time. From `src/data/profile.js` and `server/chatFacts.js` it writes crawlable HTML into `#root` (React replaces it on load), JSON-LD structured data (Person, WebSite, ProfilePage), `sitemap.xml` and `llms.txt`.
+- `profile.siteUrl` sets the canonical URL. Change it if you move to a custom domain, and update the `Sitemap:` line in `public/robots.txt`.
+- `public/robots.txt` allows search engines and AI crawlers and blocks `/api/`. `public/og-image.png` is the social preview image.
+- In Google Search Console, submit `https://bhavyasailor.vercel.app/sitemap.xml`.
+
 ## Other setup
 - Contact form: copy the `VITE_FORM_ENDPOINT` line from `.env.example` and set a Formspree (or similar) URL. If it is empty, the form opens the visitor's email app.
 - `public/404.html` is served automatically by Vercel for unknown URLs.
