@@ -704,3 +704,6 @@ body {
   .btn::before { transition: none; }
   .hero-tiles i, .cube-float { animation: none !important; }
 }
+
+/* Contact form spam trap: hidden from people, visible to bots */
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}

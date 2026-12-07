@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import { profile, emailHref } from '../data/profile.js';
 
-const ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT;
+// Messages are delivered by FormSubmit (formsubmit.co) to profile.email, no account needed.
+// The first message triggers a one-time activation email: click its link to start receiving.
+// Set VITE_FORM_ENDPOINT to use another service (e.g. Formspree) instead.
+const ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT || `https://formsubmit.co/ajax/${profile.email}`;
 const REASONS = ['Job opportunity', 'Project pitch', 'Something else'];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const initial = { name: '', email: '', reason: REASONS[0], message: '' };
+const initial = { name: '', email: '', reason: REASONS[0], message: '', website: '' };
 
 function validate(v) {
   const e = {};
@@ -37,6 +40,13 @@ export default function Contact() {
       return;
     }
 
+    // Hidden field only bots fill in: pretend it worked and send nothing.
+    if (values.website) {
+      setValues(initial);
+      setStatus('success');
+      return;
+    }
+
     if (!ENDPOINT) {
       const subject = encodeURIComponent(`${values.reason} from ${values.name.trim()}`);
       const body = encodeURIComponent(`${values.message.trim()}\n\n${values.name.trim()}\n${values.email.trim()}`);
@@ -55,9 +65,14 @@ export default function Contact() {
           email: values.email.trim(),
           reason: values.reason,
           message: values.message.trim(),
+          _subject: `Portfolio: ${values.reason} from ${values.name.trim()}`,
+          _replyto: values.email.trim(),
+          _template: 'table',
+          _captcha: 'false',
         }),
       });
-      if (!res.ok) throw new Error('Request failed');
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === 'false' || data.success === false) throw new Error(data.message || 'Request failed');
       setValues(initial);
       setStatus('success');
     } catch {
@@ -109,6 +124,10 @@ export default function Contact() {
             </div>
           ) : (
             <form onSubmit={onSubmit} noValidate>
+              <div className="hp-field" aria-hidden="true">
+                <label htmlFor="field-website">Leave this empty</label>
+                <input id="field-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={values.website} onChange={onChange} />
+              </div>
               <div className="field">
                 <label htmlFor="field-reason">I'm contacting you about</label>
                 <select id="field-reason" name="reason" value={values.reason} onChange={onChange}>
