@@ -58,5 +58,5 @@ How it works: `src/cube/engine.js` holds the cube logic (no DOM), `src/cube/Cube
 - In Google Search Console, submit `https://bhavyasailor.vercel.app/sitemap.xml`.
 
 ## Other setup
-- Contact form: messages are emailed to `profile.email` through FormSubmit (no account). The first message sends a one-time activation email to that address; click its link to start receiving. To use Formspree or similar instead, set `VITE_FORM_ENDPOINT`.
+- Contact form: sends messages with EmailJS. Set `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID` and `VITE_EMAILJS_PUBLIC_KEY` in `.env` and in Vercel, then redeploy. Template variables: `{{name}}`, `{{email}}`, `{{reason}}`, `{{message}}`, `{{title}}`, `{{time}}`. If they are not set, the form opens the visitor's email app.
 - `public/404.html` is served automatically by Vercel for unknown URLs.

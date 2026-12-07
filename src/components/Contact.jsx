@@ -1,10 +1,17 @@
 import { useState } from 'react';
+import emailjs from '@emailjs/browser';
 import { profile, emailHref } from '../data/profile.js';
 
-// Messages are delivered by FormSubmit (formsubmit.co) to profile.email, no account needed.
-// The first message triggers a one-time activation email: click its link to start receiving.
-// Set VITE_FORM_ENDPOINT to use another service (e.g. Formspree) instead.
-const ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT || `https://formsubmit.co/ajax/${profile.email}`;
+// Messages are sent with EmailJS (emailjs.com). These three IDs come from your
+// EmailJS dashboard and are safe to expose in the browser. Set them in .env and
+// in Vercel (Project Settings > Environment Variables), then redeploy.
+// If any is missing, the form falls back to opening the visitor's email app.
+const EMAILJS = {
+  serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID,
+  templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+};
+const EMAILJS_READY = Boolean(EMAILJS.serviceId && EMAILJS.templateId && EMAILJS.publicKey);
 const REASONS = ['Job opportunity', 'Project pitch', 'Something else'];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -47,7 +54,7 @@ export default function Contact() {
       return;
     }
 
-    if (!ENDPOINT) {
+    if (!EMAILJS_READY) {
       const subject = encodeURIComponent(`${values.reason} from ${values.name.trim()}`);
       const body = encodeURIComponent(`${values.message.trim()}\n\n${values.name.trim()}\n${values.email.trim()}`);
       window.location.href = `${emailHref}?subject=${subject}&body=${body}`;
@@ -57,22 +64,20 @@ export default function Contact() {
 
     setStatus('sending');
     try {
-      const res = await fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
+      // Use these names as {{variables}} in your EmailJS template.
+      await emailjs.send(
+        EMAILJS.serviceId,
+        EMAILJS.templateId,
+        {
           name: values.name.trim(),
           email: values.email.trim(),
           reason: values.reason,
           message: values.message.trim(),
-          _subject: `Portfolio: ${values.reason} from ${values.name.trim()}`,
-          _replyto: values.email.trim(),
-          _template: 'table',
-          _captcha: 'false',
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || data.success === 'false' || data.success === false) throw new Error(data.message || 'Request failed');
+          title: `${values.reason} from ${values.name.trim()}`,
+          time: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+        },
+        { publicKey: EMAILJS.publicKey }
+      );
       setValues(initial);
       setStatus('success');
     } catch {

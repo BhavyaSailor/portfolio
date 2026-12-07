@@ -18,8 +18,7 @@ export const profile = {
   resume: '/bhavya_CV.docx', // swap the file in /public to update
 
   // Live URL of this site. Used for the canonical link, sitemap and structured data.
-  siteUrl: 'https://bhavyasailor.vercel.app',
-};
+  siteUrl: 'https://bhavyasailor.vercel.app',};
 
 export const emailHref = `mailto:${profile.email}`;
 export const phoneHref = `tel:${profile.phone.replace(/[^\d+]/g, '')}`;
